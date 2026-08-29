@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap');
+* {
+  padding:0;
+  margin:0;
+  box-sizing:border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+nav {
+  height: 70px;
+ display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background-color: #69e9d4;
+}
+nav a {
+  font-size: 12px;
+  padding: 4px 8px ;
+}
+header {
+  background-color: #dcf2ff;
+  height: 100vm ;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h1 {
+  font-size: 50px;
+}
+.subheader {
+  font-size: 24px;
+  margin: 16px 0 24px 0;
+}
+
+button {
+  background-color:white;
+  color: black;
+  border: none;
+  padding: 4px 16px;
+  width:50%;
+  margin-top:30px;
+  font-size: 24px;
+  cursor: pointer;
+  
+}
+.logo {
+  width: 300px;
+} 
+ul {
+  display: flex;
+}
+
+li {
+  list-style-type: none;
+  padding-left: 16px;
+}
+.row{
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+/*
+
+ABOUT
+
+*/
+
+
+#about,
+#discord,
+#contact 
+footer{
+  padding: 48px 0;
+ }
+
+#about {
+  background-color: #f8ffdc; 
+}
+
+h2 {
+  font-size: 50px;
+  text-align: center;
+  marin-bottom: 24px;
+}
+.section__description {
+  display: flex;
+
+}
+.about__img--wrapper {
+  width:40%;
+  padding:0 24px;
+  display:flex;
+  justify-content:centeralign-items:center;
+}
+img {
+  width:100%;
+}
+
+.section__description img {
+  width:40%;
+  max-width:400px;
+  height:auto;
+
+}
+/* Duplicate rule removed */
+.section__description--wrapper {
+  width: 60%;
+  padding: 0 24px;
+  justify-content:space-between;
+  
+}
+.section__description--para {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/*
+
+DISCORD
+
+*/
+#discord {
+  background-color: #cefeff;
+}
+
+
+/*
+
+CONTACT
+
+*/
+
+#contact {
+  background-color: #dce9ff;
+
+}
+ form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 0 24px;
+ }
+  input, textarea {
+    margin-bottom: 24px;
+    font-size: 20px;
+    padding: 12px;
+  }
+
+
+
+ /*
+
+FOOTER
+
+*/
+footer {
+  background-color: #aaf5ff;
+  display:flex;
+  flex-directio:column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.footer {
+  max-width: 480px;
+  flex-direction: column;
+ 
+}
+.footer__links a {
+  font-size: 18px
+  padding : 0;
+}
+.footer__links {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.footer__link {
+  padding: 0 16px;
+  font-size: 18px;
+}
+  .footer__logo {
+    width: 150 px;
+    margin-bottom: 16px;
+    padding: 0 24px;
+  }
+/* small phones , tablets , large smart phones */
+  @media (max-width: 728px) 
+    .row {
+      flex-direction: column;
+    }
+    .home__description {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+     }
+     >home__description--button {
+      max-width: 240px;
+      align-items: center;
+      h1 {
+        text-align: center;
+        font-size: 60px;
+        }
+        subheader {
+          text-align: center;
+          font-size: 28px;
+    }
+    ul {
+      display: name;
+    }
+    .section__description {
+      flex-direction: column;
+    }
+    .section__description--wrapper {
+      width: 100%;
+    }
+    .about__image--wrapper { 
+      width: 100%;
+    }
+    #discord .section__description {
+      flex-direction: column-reverse;
+    }
+       
