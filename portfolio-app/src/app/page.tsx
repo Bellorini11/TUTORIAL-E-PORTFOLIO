@@ -9,6 +9,7 @@ import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
 import gsap from "gsap";
 import ContactModal from "./components/ContactModal";
 import About from "./components/About";
+import Gallery from "./components/Gallery";
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -295,7 +296,9 @@ export default function Home() {
 
       <About />
 
-      {["Gallery", "Projects"].map((section) => (
+      <Gallery />
+
+      {["Projects"].map((section) => (
         <section
           key={section}
           id={section.toLowerCase()}
