@@ -11,6 +11,7 @@ import ContactModal from "./components/ContactModal";
 import About from "./components/About";
 import Gallery from "./components/Gallery";
 import Projects from "./components/Projects";
+import Footer from "./components/Footer";
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -212,18 +213,21 @@ export default function Home() {
               <Github size={23} />
             </a>
 
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              aria-label="Request LinkedIn information"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition hover:-translate-y-1 hover:bg-secondary"
+            <a
+              href="https://www.linkedin.com/in/stephen-bellorini-09a406418"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Stephen's LinkedIn profile"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition hover:scale-110 hover:bg-secondary"
             >
-              <Linkedin size={23} />
-            </button>
+              <Linkedin size={24} />
+            </a>
 
             <a
-              href="#about"
-              aria-label="Résumé information"
+              href="/stephen-bellorini-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Stephen's résumé"
               className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition hover:-translate-y-1 hover:bg-secondary"
             >
               <FileText size={23} />
@@ -296,10 +300,9 @@ export default function Home() {
       {/* TEMPORARY SECTION PLACEHOLDERS */}
 
       <About />
-
       <Gallery />
-
       <Projects />
+      <Footer onContactClick={() => setContactOpen(true)} />
 
       {/* FLOATING CONTACT BUTTON */}
 
