@@ -10,6 +10,7 @@ import gsap from "gsap";
 import ContactModal from "./components/ContactModal";
 import About from "./components/About";
 import Gallery from "./components/Gallery";
+import Projects from "./components/Projects";
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -298,15 +299,7 @@ export default function Home() {
 
       <Gallery />
 
-      {["Projects"].map((section) => (
-        <section
-          key={section}
-          id={section.toLowerCase()}
-          className="mx-auto min-h-[50vh] max-w-7xl scroll-mt-10 px-6 py-24 text-center"
-        >
-          <h2 className="text-4xl font-bold text-primary">{section}</h2>
-        </section>
-      ))}
+      <Projects />
 
       {/* FLOATING CONTACT BUTTON */}
 
