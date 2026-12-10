@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Moon, Sun, FileText, Mail, Mouse, Menu, X, Code2 } from "lucide-react";
 
@@ -12,8 +12,31 @@ import About from "./components/About";
 import Gallery from "./components/Gallery";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("theme-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("theme-change", callback);
+  };
+}
+
+function getThemeSnapshot() {
+  return localStorage.getItem("theme") === "dark";
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 export default function Home() {
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -22,21 +45,15 @@ export default function Home() {
   // THEME SETTINGS
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const isDark = savedTheme === "dark";
-
-    setDarkMode(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
 
   function toggleTheme() {
     const nextTheme = !darkMode;
 
-    setDarkMode(nextTheme);
-
-    document.documentElement.classList.toggle("dark", nextTheme);
-
     localStorage.setItem("theme", nextTheme ? "dark" : "light");
+
+    window.dispatchEvent(new Event("theme-change"));
   }
 
   // GSAP ANIMATIONS
@@ -181,7 +198,7 @@ export default function Home() {
         {/* INTRODUCTION */}
 
         <div className="w-full md:w-3/5">
-          <h1 className="hero-animate text-6xl font-black leading-tight tracking-tight sm:text-7xl lg:text-8xl">
+          <h1 className="hero-animate text-4xl font-black leading-tight tracking-tight sm:text-7xl lg:text-8xl">
             Hey,
             <span className="block text-primary">I&apos;m Stephen.</span>
           </h1>

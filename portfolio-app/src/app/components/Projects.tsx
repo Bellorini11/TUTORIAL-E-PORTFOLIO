@@ -120,7 +120,7 @@ function ProjectCard({ project }: { project: Project }) {
             fill
             sizes="(max-width: 768px) 100vw, 1200px"
             onError={() => setImageError(true)}
-            className="object-cover object-top transition-all duration-700 motion-safe:group-hover:scale-105 group-hover:blur-sm group-focus-within:blur-sm"
+            className="object-cover object-top transition-all duration-700 lg:pointer-fine:motion-safe:group-hover:scale-105 lg:pointer-fine:group-hover:blur-sm lg:pointer-fine:group-focus-within:blur-sm"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white">
@@ -140,9 +140,9 @@ function ProjectCard({ project }: { project: Project }) {
           PROJECT 0{project.id}
         </div>
 
-        {/* HOVER OVERLAY */}
+        {/* DESKTOP HOVER OVERLAY */}
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/85 p-6 text-center text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
+        <div className="pointer-events-none absolute inset-0 hidden flex-col items-center justify-center bg-slate-950/85 p-6 text-center text-white opacity-0 transition-opacity duration-500 lg:pointer-fine:flex lg:pointer-fine:group-hover:pointer-events-auto lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:group-focus-within:pointer-events-auto lg:pointer-fine:group-focus-within:opacity-100">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-blue-300">
             {project.category}
           </p>
@@ -161,6 +161,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub repository`}
                 className="flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 font-semibold transition hover:bg-white hover:text-slate-900"
               >
                 <FaGithub size={20} />
@@ -173,6 +174,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${project.title} live demo`}
                 className="flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 font-semibold transition hover:bg-blue-500"
               >
                 <ExternalLink size={20} />
@@ -181,6 +183,36 @@ function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
         </div>
+      </div>
+
+      {/* MOBILE AND TABLET PROJECT LINKS */}
+
+      <div className="grid grid-cols-2 gap-3 border-b border-primary/10 p-4 lg:pointer-fine:hidden">
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} GitHub repository`}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary/30 px-3 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 active:scale-95"
+          >
+            <FaGithub size={19} />
+            GitHub
+          </a>
+        )}
+
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} live demo`}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2563b5] px-3 py-3 text-sm font-semibold text-white transition hover:bg-[#17478c] active:scale-95"
+          >
+            <ExternalLink size={18} />
+            Live Demo
+          </a>
+        )}
       </div>
 
       {/* PROJECT INFORMATION */}
@@ -227,9 +259,9 @@ function ProjectCard({ project }: { project: Project }) {
           <p className="leading-relaxed">{project.value}</p>
         </div>
 
-        {/* PROJECT LINKS */}
+        {/* DESKTOP PROJECT LINKS */}
 
-        <div className="flex flex-wrap gap-4">
+        <div className="hidden flex-wrap gap-4 lg:pointer-fine:flex">
           {project.github && (
             <a
               href={project.github}
@@ -247,7 +279,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:brightness-110 active:scale-95"
+              className="flex items-center gap-3 rounded-xl bg-[#2563b5] px-6 py-3 font-semibold text-white transition hover:brightness-110 active:scale-95"
             >
               <ExternalLink size={20} />
               Live Website

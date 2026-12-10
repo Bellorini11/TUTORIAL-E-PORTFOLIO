@@ -290,10 +290,11 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           <div className="flex flex-col items-center gap-2">
             {siteKey ? (
               <ReCAPTCHA
+                className="portfolio-recaptcha"
                 ref={captchaRef}
                 sitekey={siteKey}
                 theme="dark"
-                size="compact"
+                size="normal"
                 onChange={(token: string | null) => {
                   setCaptchaToken(token);
                 }}

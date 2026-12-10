@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -16,10 +16,33 @@ import {
   Code2,
   RotateCcw,
 } from "lucide-react";
+function subscribeToGalleryTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("gallery-theme-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("gallery-theme-change", callback);
+  };
+}
+
+function getGalleryThemeSnapshot() {
+  return localStorage.getItem("gallery-theme") === "dark";
+}
+
+function getServerGalleryThemeSnapshot() {
+  return false;
+}
 
 export default function Gallery() {
   const [flipped, setFlipped] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(false);
+
+  const darkTheme = useSyncExternalStore(
+    subscribeToGalleryTheme,
+    getGalleryThemeSnapshot,
+    getServerGalleryThemeSnapshot,
+  );
+
   const [cartCount, setCartCount] = useState(0);
   const [progress, setProgress] = useState(75);
   const [liked, setLiked] = useState(false);
@@ -30,24 +53,14 @@ export default function Gallery() {
   const radius = 55;
   const circumference = 2 * Math.PI * radius;
 
-  // Load saved gallery theme
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("gallery-theme");
-
-    if (savedTheme === "dark") {
-      setDarkTheme(true);
-    }
-  }, []);
-
   // Toggle and save gallery theme
 
   function toggleGalleryTheme() {
     const nextTheme = !darkTheme;
 
-    setDarkTheme(nextTheme);
-
     localStorage.setItem("gallery-theme", nextTheme ? "dark" : "light");
+
+    window.dispatchEvent(new Event("gallery-theme-change"));
   }
 
   // Gallery entrance animations
