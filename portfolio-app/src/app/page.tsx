@@ -7,11 +7,15 @@ import { Moon, Sun, FileText, Mail, Mouse, Menu, X, Code2 } from "lucide-react";
 import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
 
 import gsap from "gsap";
-import ContactModal from "./components/ContactModal";
+import dynamic from "next/dynamic";
 import About from "./components/About";
 import Gallery from "./components/Gallery";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
+
+const ContactModal = dynamic(() => import("./components/ContactModal"), {
+  ssr: false,
+});
 function subscribeToTheme(callback: () => void) {
   window.addEventListener("storage", callback);
   window.addEventListener("theme-change", callback);
@@ -334,10 +338,12 @@ export default function Home() {
 
       {/* CONTACT MODAL */}
 
-      <ContactModal
-        isOpen={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      {contactOpen && (
+        <ContactModal
+          isOpen={contactOpen}
+          onClose={() => setContactOpen(false)}
+        />
+      )}
     </main>
   );
 }
