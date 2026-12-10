@@ -295,35 +295,59 @@ export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const section = sectionRef.current;
+
+    if (!section) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
-        gsap.fromTo(
-          card,
-          { y: 40 },
-          {
-            y: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 90%",
-              once: true,
-            },
-          },
-        );
-      });
-    }, sectionRef);
+    let ctx: gsap.Context | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+
+        observer.disconnect();
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
+            gsap.fromTo(
+              card,
+              { y: 40 },
+              {
+                y: 0,
+                duration: 0.9,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  once: true,
+                },
+              },
+            );
+          });
+        }, section);
+      },
+      {
+        rootMargin: "200px 0px",
+        threshold: 0,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      ctx?.revert();
+    };
   }, []);
-
   return (
     <section
       id="projects"

@@ -13,32 +13,57 @@ export default function Footer({ onContactClick }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const footer = footerRef.current;
+
+    if (!footer) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".footer-animate",
-        { y: 25 },
-        {
-          y: 0,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        },
-      );
-    }, footerRef);
+    let ctx: gsap.Context | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+
+        observer.disconnect();
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            ".footer-animate",
+            { y: 25 },
+            {
+              y: 0,
+              duration: 0.8,
+              stagger: 0.15,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: footer,
+                start: "top 90%",
+                once: true,
+              },
+            },
+          );
+        }, footer);
+      },
+      {
+        rootMargin: "200px 0px",
+        threshold: 0,
+      },
+    );
+
+    observer.observe(footer);
+
+    return () => {
+      observer.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   return (

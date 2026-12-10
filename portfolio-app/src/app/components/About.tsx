@@ -191,58 +191,85 @@ export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const section = sectionRef.current;
+
+    if (!section) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.from(".about-animate", {
-        opacity: 0,
-        y: 40,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".about-introduction",
-          start: "top 85%",
-          once: true,
-        },
-      });
-      gsap.fromTo(
-        ".strength-card",
-        {
-          y: 30,
-        },
-        {
-          y: 0,
-          duration: 0.7,
-          stagger: 0.15,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: ".strengths-grid",
-            start: "top 90%",
-            once: true,
-          },
-        },
-      );
-      gsap.from(".technology-card", {
-        opacity: 0,
-        y: 25,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".technology-grid",
-          start: "top 85%",
-          once: true,
-        },
-      });
-    }, sectionRef);
+    let ctx: gsap.Context | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+
+        observer.disconnect();
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          gsap.from(".about-animate", {
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".about-introduction",
+              start: "top 85%",
+              once: true,
+            },
+          });
+
+          gsap.fromTo(
+            ".strength-card",
+            {
+              y: 30,
+            },
+            {
+              y: 0,
+              duration: 0.7,
+              stagger: 0.15,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: ".strengths-grid",
+                start: "top 90%",
+                once: true,
+              },
+            },
+          );
+
+          gsap.from(".technology-card", {
+            opacity: 0,
+            y: 25,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".technology-grid",
+              start: "top 85%",
+              once: true,
+            },
+          });
+        }, section);
+      },
+      {
+        rootMargin: "200px 0px",
+        threshold: 0,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   return (
