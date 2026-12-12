@@ -335,14 +335,15 @@ export default function Home() {
 
       {/* FLOATING CONTACT BUTTON */}
 
-      {/* CONTACT MODAL */}
+      <button
+        type="button"
+        onClick={() => setContactOpen(true)}
+        aria-label="Contact Stephen"
+        className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-secondary text-white shadow-xl transition hover:scale-110 sm:flex"
+      >
+        <Mail size={26} />
+      </button>
 
-      {contactOpen && (
-        <ContactModal
-          isOpen={contactOpen}
-          onClose={() => setContactOpen(false)}
-        />
-      )}
       {/* CONTACT MODAL */}
 
       {contactOpen && (
