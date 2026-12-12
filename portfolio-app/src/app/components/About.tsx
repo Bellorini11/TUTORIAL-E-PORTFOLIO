@@ -301,30 +301,21 @@ export default function About() {
           </h3>
 
           <p className="about-animate text-lg leading-relaxed">
-            I&apos;m a software engineer specializing in frontend and full-stack
-            development, with a passion for building responsive, scalable and
-            user-friendly web applications.
+            I specialize in frontend and full-stack development using React,
+            Next.js, TypeScript, Tailwind CSS and Firebase. My experience
+            includes REST API integration, authentication, state management and
+            responsive application design.
           </p>
 
           <p className="about-animate text-lg leading-relaxed">
-            My technical experience includes React, Next.js, TypeScript,
-            JavaScript, Tailwind CSS, REST API integration, authentication,
-            cloud databases and application state management. I enjoy
-            transforming complex requirements into intuitive digital
-            experiences.
-          </p>
-
-          <p className="about-animate text-lg leading-relaxed">
-            Combining software development with an entrepreneurial background, I
-            bring a business-oriented approach to engineering. I understand the
-            importance of solving real problems, improving operational
-            efficiency and delivering meaningful value to both users and
-            businesses.
+            With an entrepreneurial and business management background, I bring
+            a unique perspective to software engineering, combining technical
+            problem-solving with a strong understanding of user needs,
+            operational efficiency and business objectives.
           </p>
 
           <p className="about-animate text-lg font-semibold text-primary">
-            My goal is to build software that not only works well, but makes a
-            difference.
+            Building software that delivers real business and user value.
           </p>
         </div>
 
