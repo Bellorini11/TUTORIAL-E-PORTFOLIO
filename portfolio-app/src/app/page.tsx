@@ -96,9 +96,9 @@ export default function Home() {
   }, []);
 
   const navLinks = [
+    { name: "Projects", href: "#projects" },
     { name: "About", href: "#about" },
     { name: "Gallery", href: "#gallery" },
-    { name: "Projects", href: "#projects" },
   ];
 
   return (
@@ -202,7 +202,7 @@ export default function Home() {
         {/* INTRODUCTION */}
 
         <div className="w-full md:w-3/5">
-          <h1 className="hero-animate text-4xl font-black leading-tight tracking-tight sm:text-7xl lg:text-8xl">
+          <h1 className="hero-animate text-4xl font-black leading-tight tracking-tight sm:text-6xl md:text-5xl lg:text-8xl">
             Hey,
             <span className="block text-primary">I&apos;m Stephen.</span>
           </h1>
@@ -214,13 +214,21 @@ export default function Home() {
             user-friendly web applications that deliver real business value.
           </p>
 
-          <a
-            href="#about"
-            className="hero-animate mt-5 inline-block text-lg font-bold text-primary hover:underline"
-          >
-            Here&apos;s a little more about me.
-          </a>
+          <div className="hero-animate mt-6 flex flex-wrap items-center gap-5">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-7 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-secondary"
+            >
+              View Projects
+            </a>
 
+            <a
+              href="#about"
+              className="text-lg font-bold text-primary hover:underline"
+            >
+              More About Me
+            </a>
+          </div>
           {/* SOCIAL LINKS */}
 
           <div className="hero-animate mt-7 flex gap-4">
@@ -307,8 +315,8 @@ export default function Home() {
         {/* ANIMATED SCROLL INDICATOR */}
 
         <a
-          href="#about"
-          aria-label="Scroll to about section"
+          href="#projects"
+          aria-label="Scroll to featured projects"
           className="group absolute bottom-8 left-1/2 -translate-x-1/2 text-primary motion-safe:animate-bounce"
         >
           <Mouse
@@ -318,11 +326,11 @@ export default function Home() {
         </a>
       </section>
 
-      {/* TEMPORARY SECTION PLACEHOLDERS */}
+      {/* PORTFOLIO SECTIONS */}
 
+      <Projects />
       <About />
       <Gallery />
-      <Projects />
       <Footer onContactClick={() => setContactOpen(true)} />
 
       {/* FLOATING CONTACT BUTTON */}
@@ -331,7 +339,7 @@ export default function Home() {
         type="button"
         onClick={() => setContactOpen(true)}
         aria-label="Contact Stephen"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-white shadow-xl transition hover:scale-110"
+        className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-secondary text-white shadow-xl transition hover:scale-110 sm:flex"
       >
         <Mail size={26} />
       </button>
